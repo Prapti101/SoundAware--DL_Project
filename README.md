@@ -128,6 +128,32 @@ was tested at phone size.
 
 ---
 
+## Online version (Streamlit)
+
+`streamlit_app.py` is a version of SoundAware for **Streamlit Community Cloud**, so anyone can try it
+in a browser without installing anything. It uses the **same model and code** (`app/` folder): YAMNet,
+the same thresholds, smoothing and event grouping, "What is this sound?", custom sounds and history.
+
+What is different online:
+* Streamlit can't keep a microphone stream open, so you **record a clip** (microphone button),
+  **upload a clip**, or pick one of the **example clips** (`examples/`, real ESC-50 recordings).
+  Continuous live listening with full-screen alerts is only in the local version (`python run.py`).
+* The browser's microphone recorder may keep noise suppression on, which can lower accuracy a little.
+* Custom sounds and history belong to your browser session and are lost when the app restarts or sleeps.
+
+Run it on your computer:  `streamlit run streamlit_app.py`
+
+**Deploy it (free):**
+1. Push this repo to GitHub (it must contain `streamlit_app.py`, `requirements.txt`, `packages.txt`
+   and the `.streamlit/` folder).
+2. Go to https://share.streamlit.io, sign in with GitHub, and click **Create app → Deploy a public app from GitHub**.
+3. Repository: `Prapti101/SoundAware--DL_Project`, branch `main`, main file path `streamlit_app.py`.
+   Under **Advanced settings**, choose Python **3.12**.
+4. Click **Deploy**. The first build installs TensorFlow and takes a few minutes. The first visit
+   then downloads YAMNet (~18 MB).
+
+The app uses about 1 GB of memory, which fits within Streamlit Community Cloud's free limits.
+
 ## 4. How the model works (simple version)
 
 ```
@@ -316,7 +342,9 @@ ESC-50, it recognised only 1 of 8 other roosters.
 ## 7. Project files
 
 ```
-run.py                      start the server
+run.py                      start the server (local version, live listening)
+streamlit_app.py            online version for Streamlit Community Cloud
+examples/                   example clips for the online version (ESC-50, CC BY-NC)
 requirements.txt
 app/
   main.py                   web server (FastAPI): file upload, live WebSocket, custom sounds, history

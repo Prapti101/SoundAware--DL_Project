@@ -1,0 +1,12 @@
+Example clips (converted to 16 kHz mono WAV).
+From the ESC-50 dataset by Karol J. Piczak (2015), https://github.com/karolpiczak/ESC-50,
+originally from freesound.org, licence CC BY-NC 3.0 (non-commercial, attribution).
+live_demo_sequence.wav joins ESC-50 clips (dog, knock, keyboard typing, siren, baby cry) with quiet gaps.
+
+ESC-50 source files:
+knocking.wav: 4-186518-A-30.wav
+baby_crying.wav: 4-185575-B-20.wav
+siren.wav: 4-121532-A-42.wav
+alarm_clock.wav: 4-172366-A-37.wav
+dog_barking.wav: 4-184575-A-0.wav
+live_demo_sequence.wav: made from the clips above
