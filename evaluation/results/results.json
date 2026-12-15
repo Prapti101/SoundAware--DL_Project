@@ -1,0 +1,204 @@
+{
+  "thresholds_tuned": {
+    "doorbell": 0.3,
+    "knock": 0.35,
+    "baby_cry": 0.375,
+    "smoke_alarm": 0.25,
+    "siren": 0.675
+  },
+  "thresholds_default": {
+    "doorbell": 0.3,
+    "knock": 0.3,
+    "baby_cry": 0.35,
+    "smoke_alarm": 0.25,
+    "siren": 0.3
+  },
+  "notes": {
+    "doorbell": "not tuned (0 tune clips, need 5) - default kept",
+    "knock": "tuned: F1=0.844 on 24 tune clips",
+    "baby_cry": "tuned: F1=0.898 on 24 tune clips",
+    "smoke_alarm": "not tuned (0 tune clips, need 5) - default kept",
+    "siren": "tuned: F1=0.898 on 24 tune clips"
+  },
+  "test_tuned": {
+    "doorbell": {
+      "positives": 0,
+      "negatives": 800,
+      "TP": 0,
+      "FN": 0,
+      "FP_clips": 0,
+      "precision": null,
+      "recall": null,
+      "f1": 0.0,
+      "false_alerts": 0,
+      "false_alerts_per_hour": 0.0,
+      "delay_median_s": null,
+      "delay_p90_s": null,
+      "false_alert_sources": {}
+    },
+    "knock": {
+      "positives": 16,
+      "negatives": 784,
+      "TP": 11,
+      "FN": 5,
+      "FP_clips": 4,
+      "precision": 0.7333333333333333,
+      "recall": 0.6875,
+      "f1": 0.7096774193548386,
+      "false_alerts": 4,
+      "false_alerts_per_hour": 3.6734693877551026,
+      "delay_median_s": 1.125,
+      "delay_p90_s": 1.225,
+      "false_alert_sources": {
+        "footsteps": 4
+      }
+    },
+    "baby_cry": {
+      "positives": 16,
+      "negatives": 784,
+      "TP": 11,
+      "FN": 5,
+      "FP_clips": 6,
+      "precision": 0.6470588235294118,
+      "recall": 0.6875,
+      "f1": 0.6666666666666667,
+      "false_alerts": 6,
+      "false_alerts_per_hour": 5.510204081632653,
+      "delay_median_s": 1.675,
+      "delay_p90_s": 3.475,
+      "false_alert_sources": {
+        "door_wood_creaks": 2,
+        "cat": 2,
+        "sheep": 1,
+        "laughing": 1
+      }
+    },
+    "smoke_alarm": {
+      "positives": 0,
+      "negatives": 800,
+      "TP": 0,
+      "FN": 0,
+      "FP_clips": 7,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0,
+      "false_alerts": 7,
+      "false_alerts_per_hour": 6.3,
+      "delay_median_s": null,
+      "delay_p90_s": null,
+      "false_alert_sources": {
+        "clock_alarm": 3,
+        "door_wood_creaks": 2,
+        "crickets": 2
+      }
+    },
+    "siren": {
+      "positives": 16,
+      "negatives": 784,
+      "TP": 12,
+      "FN": 4,
+      "FP_clips": 1,
+      "precision": 0.9230769230769231,
+      "recall": 0.75,
+      "f1": 0.8275862068965517,
+      "false_alerts": 1,
+      "false_alerts_per_hour": 0.9183673469387756,
+      "delay_median_s": 1.6500000000000001,
+      "delay_p90_s": 3.225,
+      "false_alert_sources": {
+        "wind": 1
+      }
+    }
+  },
+  "test_default": {
+    "doorbell": {
+      "positives": 0,
+      "negatives": 800,
+      "TP": 0,
+      "FN": 0,
+      "FP_clips": 0,
+      "precision": null,
+      "recall": null,
+      "f1": 0.0,
+      "false_alerts": 0,
+      "false_alerts_per_hour": 0.0,
+      "delay_median_s": null,
+      "delay_p90_s": null,
+      "false_alert_sources": {}
+    },
+    "knock": {
+      "positives": 16,
+      "negatives": 784,
+      "TP": 12,
+      "FN": 4,
+      "FP_clips": 4,
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1": 0.75,
+      "false_alerts": 4,
+      "false_alerts_per_hour": 3.6734693877551026,
+      "delay_median_s": 1.15,
+      "delay_p90_s": 1.4500000000000002,
+      "false_alert_sources": {
+        "footsteps": 4
+      }
+    },
+    "baby_cry": {
+      "positives": 16,
+      "negatives": 784,
+      "TP": 12,
+      "FN": 4,
+      "FP_clips": 6,
+      "precision": 0.6666666666666666,
+      "recall": 0.75,
+      "f1": 0.7058823529411765,
+      "false_alerts": 6,
+      "false_alerts_per_hour": 5.510204081632653,
+      "delay_median_s": 1.8,
+      "delay_p90_s": 3.7,
+      "false_alert_sources": {
+        "door_wood_creaks": 2,
+        "cat": 2,
+        "sheep": 1,
+        "laughing": 1
+      }
+    },
+    "smoke_alarm": {
+      "positives": 0,
+      "negatives": 800,
+      "TP": 0,
+      "FN": 0,
+      "FP_clips": 7,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0,
+      "false_alerts": 7,
+      "false_alerts_per_hour": 6.3,
+      "delay_median_s": null,
+      "delay_p90_s": null,
+      "false_alert_sources": {
+        "clock_alarm": 3,
+        "door_wood_creaks": 2,
+        "crickets": 2
+      }
+    },
+    "siren": {
+      "positives": 16,
+      "negatives": 784,
+      "TP": 14,
+      "FN": 2,
+      "FP_clips": 5,
+      "precision": 0.7368421052631579,
+      "recall": 0.875,
+      "f1": 0.7999999999999999,
+      "false_alerts": 5,
+      "false_alerts_per_hour": 4.591836734693878,
+      "delay_median_s": 1.475,
+      "delay_p90_s": 2.7800000000000007,
+      "false_alert_sources": {
+        "wind": 4,
+        "car_horn": 1
+      }
+    }
+  }
+}

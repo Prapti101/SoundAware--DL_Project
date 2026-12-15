@@ -1,0 +1,6 @@
+data/
+models/
+evaluation/cache/
+__pycache__/
+*.pyc
+.venv/

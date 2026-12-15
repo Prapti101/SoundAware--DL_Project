@@ -1,0 +1,9 @@
+{
+  "thresholds": {
+    "knock": 0.35,
+    "baby_cry": 0.375,
+    "siren": 0.675
+  },
+  "source": "evaluation/evaluate.py",
+  "created": "2026-12-15 00:18"
+}

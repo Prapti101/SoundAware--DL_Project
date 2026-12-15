@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoundAware</title>
+<meta name="theme-color" content="#2a2450">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%236c4fd8%27/%3E%3Cpath d=%27M16 28v8M23 22v20M30 26v12M37 18v28M44 25v14%27 stroke=%27white%27 stroke-width=%274%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="bg-hills" aria-hidden="true"></div>
+
+<aside class="sidebar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round">
+        <path d="M6 30v6M12 24v18M18 28v10M24 20v26M30 27v12"/>
+        <path d="M38 22c0-9 7-15 14-15s12 6 12 13c0 6-3 9-6 12-3 3-3 6-4 10-1 5-5 9-10 9"/>
+        <path d="M45 22c0-4 3-7 7-7s6 3 6 6c0 4-4 5-5 8"/>
+      </g>
+    </svg>
+    <div>
+      <div class="brand-name">SoundAware</div>
+      <div class="brand-tag">Hear More. Live Better.</div>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Main">
+    <button class="nav-item active" data-view="home">
+      <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>
+      <span>Home</span></button>
+    <button class="nav-item" data-view="custom">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11 12 3l9 8v10H3z"/><path d="M8 17v-3M11 18v-6M14 17v-4M17 16v-2"/></svg>
+      <span>Custom Sound</span></button>
+    <button class="nav-item" data-view="history">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span>History</span></button>
+  </nav>
+  <div class="side-note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="4.5" r="2"/><path d="M4 8.5 12 10l8-1.5M12 10v5l-4 7M12 15l4 7"/></svg>
+    <p>An AI-powered assistant for hearing accessibility</p>
+    <span class="heart">&#9829;</span>
+  </div>
+</aside>
+
+<main>
+  <header class="top">
+    <div class="hello">
+      <h1>Hello! <span aria-hidden="true">&#128075;</span></h1>
+      <p>Let's make your home sound safer and more accessible.</p>
+    </div>
+    <svg class="house" viewBox="0 0 420 200" aria-hidden="true">
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g fill="#2f5a4a" opacity=".85"><ellipse cx="40" cy="150" rx="40" ry="55"/><ellipse cx="390" cy="140" rx="34" ry="62"/><ellipse cx="350" cy="160" rx="30" ry="40"/></g>
+      <path d="M90 190V105l95-70 95 70v85z" fill="#d9d0ea"/>
+      <path d="M70 112 185 25l115 87-10 10L185 45 80 122z" fill="#3a3466"/>
+      <rect x="240" y="40" width="16" height="34" fill="#3a3466"/>
+      <rect x="160" y="70" width="40" height="34" rx="3" fill="#ffcf73"/>
+      <rect x="110" y="130" width="54" height="40" rx="3" fill="#ffcf73"/>
+      <rect x="215" y="130" width="40" height="34" rx="3" fill="#ffcf73"/>
+      <path d="M180 70v34M160 87h40M137 130v40M110 150h54M235 130v34M215 147h40" stroke="#8a6a3a" stroke-width="3"/>
+      <circle cx="137" cy="150" r="55" fill="url(#glow)" opacity=".35"/>
+      <g fill="none" stroke="#a78bfa" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M60 60a40 40 0 0 0 0 50"/><path d="M45 50a58 58 0 0 0 0 70"/></g>
+    </svg>
+    <div class="top-right">
+      <div class="status-pill" id="statusPill"><span class="dot"></span><span id="statusText">Not listening</span></div>
+    </div>
+  </header>
+
+  <!-- ============ HOME ============ -->
+  <section class="view" id="view-home">
+    <div class="grid-home">
+      <div class="card listen-card">
+        <button class="mic-btn" id="micBtn" aria-pressed="false" aria-label="Start listening">
+          <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+          <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        </button>
+        <h2 id="listenTitle">Tap the microphone to start listening</h2>
+        <p class="muted" id="listenSub">Keep this page open. Alerts appear on screen &mdash; no sound needed.</p>
+        <canvas id="wave" class="wave" height="60" aria-hidden="true"></canvas>
+        <div class="now-hearing" id="nowHearing">
+          <div class="nh-col">
+            <div class="nh-title">Now hearing</div>
+            <ul class="nh-bars" id="nhBars"><li class="muted small">Start listening to see what the microphone hears.</li></ul>
+          </div>
+          <div class="nh-col">
+            <div class="nh-title" id="sessionTitle">Session events</div>
+            <ul class="ev-list" id="sessionList"></ul>
+          </div>
+        </div>
+        <p class="muted small chips-title">Alert sounds (big full-screen alert):</p>
+        <div class="sound-chips" id="soundChips" aria-label="Sounds being watched"></div>
+        <div class="listen-actions">
+          <label class="btn ghost">
+            <input type="file" id="fileInput" accept="audio/*" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
+            Upload a clip: what sound is it?
+          </label>
+        </div>
+        <p class="error" id="micError" role="alert"></p>
+        <p class="error" id="versionWarn" role="alert"></p>
+      </div>
+
+      <div class="card alert-card idle" id="alertCard" aria-live="assertive">
+        <div class="alert-icon" id="alertCardIcon"></div>
+        <div class="muted" id="alertCardKicker"></div>
+        <h2 id="alertCardTitle">All quiet</h2>
+        <div class="conf-pill" id="alertCardConf">No alerts yet</div>
+        <div class="muted small" id="alertCardTime"></div>
+      </div>
+
+      <div class="card file-card hidden" id="fileCard">
+        <div class="card-head">
+          <h3>File result: <span id="fileName"></span></h3>
+          <button class="link" id="fileClose">Close</button>
+        </div>
+        <p class="muted small" id="fileNote"></p>
+        <p id="fileSummary"></p>
+        <h4>Events in this file</h4>
+        <ul class="ev-list file-events" id="fileEvents"></ul>
+        <div class="guess-box" id="guessBox">
+          <h4>What is this sound?</h4>
+          <p class="muted small">YAMNet's best guesses out of its 521 sound types (highest score anywhere in the clip). Several can be high at once, e.g. "Siren" and "Emergency vehicle".</p>
+          <ol class="guess-list" id="guessList"></ol>
+        </div>
+        <h4 class="chart-title">Alert sounds over time</h4>
+        <canvas id="fileChart" class="file-chart" height="170"></canvas>
+        <div class="legend" id="fileLegend"></div>
+      </div>
+
+      <div class="card teach-card">
+        <div class="teach-text">
+          <h3><span class="spark" aria-hidden="true">&#10024;</span> Teach a Custom Sound</h3>
+          <p>Record your unique sound<br>(e.g. musical doorbell)</p>
+          <button class="btn primary" data-goto="custom"><span class="rec-dot"></span> Record Sound</button>
+        </div>
+        <div class="teach-art" aria-hidden="true">
+          <svg viewBox="0 0 160 130">
+            <g fill="#8b5cf6">
+              <rect x="4" y="60" width="5" height="16" rx="2.5"/><rect x="13" y="50" width="5" height="36" rx="2.5"/><rect x="22" y="40" width="5" height="56" rx="2.5"/><rect x="31" y="55" width="5" height="26" rx="2.5"/><rect x="40" y="35" width="5" height="66" rx="2.5"/><rect x="49" y="50" width="5" height="36" rx="2.5"/><rect x="58" y="60" width="5" height="16" rx="2.5"/>
+            </g>
+            <rect x="80" y="8" width="62" height="120" rx="6" fill="#a99bc9"/>
+            <rect x="88" y="16" width="46" height="112" fill="#8d7fb2"/>
+            <rect x="98" y="34" width="26" height="30" rx="4" fill="#5b4a8f"/>
+            <path d="M104 56h14l-2-3v-6a5 5 0 0 0-10 0v6z M109 58h4" fill="#c4b5fd"/>
+            <g stroke="#f5b43c" stroke-width="3" stroke-linecap="round"><path d="M146 36l8-4M148 46h9M146 56l8 4"/></g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card recent-card">
+        <div class="card-head">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Recent Alerts</h3>
+          <button class="link" data-goto="history">View All &rarr;</button>
+        </div>
+        <ul class="alert-list" id="recentList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CUSTOM ============ -->
+  <section class="view hidden" id="view-custom">
+    <div class="card">
+      <h2>Teach a custom sound</h2>
+      <ol class="steps">
+        <li>Give the sound a name (for example "Musical doorbell").</li>
+        <li>Record it <b>5 to 10 times</b>. Stand where your laptop or phone will usually be.</li>
+        <li>After 5 recordings it is active. More recordings make it more reliable.</li>
+      </ol>
+      <form id="newCustomForm" class="row">
+        <input id="newCustomName" maxlength="40" placeholder="Sound name, e.g. Musical doorbell" required>
+        <button class="btn primary" type="submit">Add sound</button>
+      </form>
+      <p class="error" id="customError" role="alert"></p>
+    </div>
+    <div id="customList" class="custom-list"></div>
+  </section>
+
+  <!-- ============ HISTORY ============ -->
+  <section class="view hidden" id="view-history">
+    <div class="card">
+      <div class="card-head">
+        <h2>History</h2>
+        <button class="btn ghost" id="clearHistory">Clear history</button>
+      </div>
+      <p class="muted small">Each line is one <b>event</b>: repeated detections of the same sound are grouped,
+        with when it started and ended, how long it lasted and how many times it happened.
+        "Peak" is YAMNet's highest score in the event (for custom sounds: the similarity to your recordings).</p>
+      <div class="hist-filter" role="group" aria-label="Show">
+        <button class="btn ghost on" data-kind="alert">Alert sounds</button>
+        <button class="btn ghost" data-kind="">All sounds</button>
+      </div>
+      <div id="timeline" class="timeline"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Full-screen alert: large, colourful, slow pulse (under 3 flashes per second). -->
+<div class="overlay hidden" id="overlay" role="alertdialog" aria-modal="true" aria-labelledby="overlayTitle">
+  <div class="overlay-inner">
+    <div class="overlay-icon" id="overlayIcon"></div>
+    <div class="overlay-title" id="overlayTitle"></div>
+    <div class="overlay-conf" id="overlayConf"></div>
+    <button class="btn big" id="overlayDismiss">Got it</button>
+  </div>
+</div>
+
+<script src="/static/icons.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

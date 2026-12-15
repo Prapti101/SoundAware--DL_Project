@@ -1,0 +1,23 @@
+Put your own recordings here to test SoundAware on real sounds from your home.
+
+  tune/<sound>/   recordings used to CHOOSE thresholds
+  test/<sound>/   DIFFERENT recordings used to MEASURE results
+
+<sound> is one of: doorbell, knock, baby_cry, smoke_alarm, siren, negative
+("negative" = everyday sounds that should NOT alert: TV, talking, cooking,
+ music, vacuum, doors closing, phone ringing...).
+
+Tips
+* WAV files are easiest (any sample rate; stereo is fine).
+* Record from where the laptop/phone will really be.
+* Each clip 3-15 seconds. Aim for at least 5 (better 10+) clips per sound in
+  tune/ and the same in test/. Never copy the same file into both.
+* Smoke alarm: press your alarm's TEST button. Warn your household first and
+  protect your ears.
+* Baby cry / siren: you can also use clips from videos you are allowed to use,
+  played through a speaker, but real ones are better.
+* Optional: onsets.csv in this folder with columns  file,onset_s
+  e.g.  test/doorbell/ring1.wav,1.2   (when the sound starts, for the delay figure)
+
+Then run (from the project folder):
+  python evaluation/evaluate.py --own my_recordings --esc50 data/ESC-50 --save-thresholds

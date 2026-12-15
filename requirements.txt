@@ -1,0 +1,10 @@
+# Python 3.10 - 3.12 recommended
+tensorflow>=2.15
+tensorflow-hub>=0.16
+setuptools<81             # tensorflow-hub needs pkg_resources (removed from newer setuptools)
+fastapi>=0.110
+uvicorn[standard]>=0.29   # [standard] includes WebSocket support (needed for the live microphone)
+python-multipart>=0.0.9
+soundfile>=0.12
+scipy>=1.10
+numpy>=1.24

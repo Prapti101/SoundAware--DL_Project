@@ -1,0 +1,8 @@
+Play this file from a phone or speaker next to the laptop microphone
+while SoundAware is listening. What is in it:
+
+  4.0s -   9.0s  dog
+ 13.0s -  18.0s  knocking
+ 22.0s -  27.0s  keyboard typing
+ 31.0s -  36.0s  siren
+ 40.0s -  45.0s  baby crying
